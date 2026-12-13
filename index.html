@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kunota - Nota Servis HP, Keuangan, dan Stok</title>
+<meta name="description" content="Kunota: aplikasi nota servis HP, catatan keuangan, stok, dan supplier di HP Anda. Tanpa iklan, bisa online dan offline, struk bisa dicetak lewat printer Bluetooth.">
+<meta property="og:title" content="Kunota - Nota servis HP di genggaman Anda">
+<meta property="og:description" content="Nota servis, keuangan, stok, dan supplier dalam satu aplikasi. Tanpa iklan, bisa online dan offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kunota.web.id/">
+<meta property="og:image" content="https://kunota.web.id/icon-512.png">
+<meta name="theme-color" content="#F3F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1B2E" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kunota">
+<style>
+:root{--bg:#F3F7FB;--card:#fff;--ink:#0C4A6E;--ink2:#3F6A86;--line:#D6E4EF;--acc:#0EA5E9;--acc2:#0284C7;--ok:#15803D;--panel:#0B1B2E}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1B2E;--card:#12283F;--ink:#E6F3FC;--ink2:#9DB9CE;--line:#25405B;--acc:#38BDF8;--acc2:#0284C7;--ok:#4ADE80;--panel:#081524}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.2px;margin-bottom:4px}
+.sub{color:var(--ink2);margin:0 0 12px;font-size:14.5px}
+[hidden]{display:none!important}
+.hero{padding:max(20px,env(safe-area-inset-top)) 0 14px;text-align:center}
+.hero img.logo{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 22px rgba(2,132,199,.28)}
+.hero h1{font-size:28px;letter-spacing:-.6px;margin:8px 0 2px}
+.hero h1 b{color:var(--acc2)}
+@media(prefers-color-scheme:dark){.hero h1 b{color:var(--acc)}}
+.hero .tag{font-size:16px;font-weight:600;margin:0;color:var(--ink2)}
+.kotak{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 22px rgba(12,74,110,.07)}
+.lgk{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.lgk .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc2);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.lgk b{display:block;font-size:16px;line-height:1.2}
+.lgk span{display:block;color:var(--ink2);font-size:13.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;text-decoration:none;text-align:center;width:100%;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;box-shadow:0 8px 18px rgba(2,132,199,.3)}
+.btn.wa{border-color:var(--ok);color:var(--ok)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pil{margin:0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);font-weight:600;font-size:14.5px}
+.langkah-ios{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2);font-size:14.5px}
+.langkah-ios b{color:var(--ink)}
+.pisah{height:1px;background:var(--line);margin:14px 0}
+section.bag{padding:18px 0 4px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gal button{border:0;padding:0;background:none;cursor:pointer;color:var(--ink2);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;align-items:center}
+.gal .im{width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2);font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;min-height:26px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details p{margin:8px 0 2px;color:var(--ink2);font-size:14.5px}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.pkg .kotak{padding:12px;border-radius:14px;box-shadow:none}
+.pkg h3{font-size:15px;margin-bottom:2px}
+.pkg p{margin:0;color:var(--ink2);font-size:13.5px}
+.pkg .hi{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+footer{text-align:center;color:var(--ink2);font-size:13px;padding:14px 16px max(28px,env(safe-area-inset-bottom))}
+/* pratinjau */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,12,22,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#lb .gb{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#lb .cap{color:#C7DCEC;font-size:14px;text-align:center;max-width:36ch;min-height:40px}
+#lb .bar{display:flex;gap:14px;align-items:center}
+#lb .bar button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}
+#lb .bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#lb .dots{display:flex;gap:7px}
+#lb .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+#lb .dots i.on{background:var(--acc);width:22px;border-radius:5px}
+#lb .x{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}
+#lb .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.masuk #perkenalan{display:none}</style><script>try{if(localStorage.getItem("kunota-masuk"))document.documentElement.classList.add("masuk")}catch(e){}</script></head><body><div id="perkenalan">
+<main class="wrap">
+
+<header class="hero">
+  <img class="logo" src="icon-192.png" width="64" height="64" alt="Ikon Kunota">
+  <h1>Ku<b>nota</b></h1>
+  <p class="tag">Nota di genggaman Anda</p>
+</header>
+
+<div class="kotak" id="kartu-mulai">
+  <div id="langkah-pasang">
+    <div class="lgk"><div class="no">1</div><div><b>Pasang di HP</b><span>Sekali saja. Tanpa toko aplikasi.</span></div></div>
+    <button type="button" class="btn pri" id="tbl-pasang" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Pasang Kunota</button>
+    <p class="pil" id="pasang-ok" hidden>Kunota sedang dipasang. Setelah selesai, buka dari ikon di layar HP lalu masukkan kode Anda.</p>
+    <div id="pasang-ios" hidden>
+      <ol class="langkah-ios">
+        <li id="ios-safari" hidden>Buka halaman ini di <b>Safari</b> (salin tautan lalu tempel di Safari).</li>
+        <li>Ketuk <b>Bagikan</b> (kotak dengan panah ke atas) di bawah layar.</li>
+        <li>Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.</li>
+        <li>Buka Kunota dari ikon di layar HP, lalu masukkan kode Anda.</li>
+      </ol>
+    </div>
+    <div id="pasang-android" hidden>
+      <ol class="langkah-ios">
+        <li>Ketuk menu <b>&#8942;</b> (tiga titik) di Chrome.</li>
+        <li>Pilih <b>Instal aplikasi</b> (atau <b>Tambahkan ke layar utama</b>).</li>
+        <li>Buka Kunota dari ikon di layar HP, lalu masukkan kode Anda.</li>
+      </ol>
+      <p class="sub" style="margin:8px 0 0">Kalau halaman ini dibuka dari WhatsApp, ketuk titik tiga lalu pilih Buka di Chrome.</p>
+    </div>
+    <div class="pisah"></div>
+  </div>
+  <div class="lgk"><div class="no" id="no-kode">2</div><div><b>Masukkan kode</b><span>Kode coba, lisensi, atau master</span></div></div>
+  <div id="pemuat" data-slot></div>
+</div>
+
+<section class="bag" aria-labelledby="h-foto">
+  <h2 id="h-foto">Lihat isinya</h2>
+  <p class="sub">Ketuk untuk memperbesar.</p>
+  <div class="gal" id="gal">
+    <button type="button" data-i="0"><span class="im"><img src="foto/foto-dashboard.webp" width="516" height="1005" alt="Ringkasan harian Kunota: saldo, kas masuk dan keluar, status nota" loading="lazy"></span>Ringkasan</button>
+    <button type="button" data-i="1"><span class="im"><img src="foto/foto-nota.webp" width="516" height="1005" alt="Halaman nota servis berisi pelanggan, kerusakan, perbaikan, biaya, DP, dan sisa bayar" loading="lazy"></span>Nota</button>
+    <button type="button" data-i="2"><span class="im"><img src="foto/foto-stok-supplier.webp" width="972" height="1005" alt="Halaman stok produk dan daftar harga supplier" loading="lazy"></span>Stok</button>
+    <button type="button" data-i="3"><span class="im"><img src="foto/foto-nota-pelanggan.webp" width="516" height="1005" alt="Nota yang dilihat pelanggan lewat tautan: status, biaya, DP, dan sisa bayar" loading="lazy"></span>Pelanggan</button>
+  </div>
+</section>
+
+<ul class="chips" aria-label="Kelebihan">
+  <li>Tanpa iklan</li><li>Online dan offline</li><li>Cetak struk Bluetooth</li><li>Keuangan dan stok</li>
+</ul>
+
+<section class="bag" aria-labelledby="h-tanya" style="padding-top:22px">
+  <h2 id="h-tanya" style="margin-bottom:10px">Pertanyaan umum</h2>
+  <details open><summary>Perlu internet?</summary><p>Hanya untuk mengaktifkan kode, cadangan online, dan mengirim nota online. Selebihnya Kunota jalan tanpa sinyal.</p></details>
+  <details><summary>Data saya disimpan di mana?</summary><p>Di HP Anda sendiri. Disarankan mengunduh cadangan file secara berkala. Toko berlisensi juga punya cadangan online yang dikunci dengan sandi buatan Anda, jadi pembuat aplikasi tidak bisa membaca isinya.</p></details>
+  <details><summary>Bagaimana cara pasang di HP?</summary><p>Android (Chrome): ketuk tombol Pasang Kunota di atas. iPhone (Safari): ketuk Bagikan, lalu Tambah ke Layar Utama. Setelah terpasang, buka dari ikon di layar HP.</p></details>
+  <details><summary>Lupa sandi atau kode lisensi?</summary><p>Simpan kode lisensi dan sandi Anda di tempat aman. Pembuat aplikasi tidak bisa melihat sandi Anda, dan data online tidak bisa dibuka tanpa sandi itu. Kalau lupa, hubungi pembuat lewat WhatsApp: kami bantu sebisanya, tetapi tanpa sandi, cadangan online tidak dapat dibuka.</p></details>
+  <details><summary>Bagaimana cara cetak struk?</summary><p>Struk dibagikan ke aplikasi printer Bluetooth di HP Anda, lalu dicetak dari sana.</p></details>
+  <details><summary>Masa coba habis, bagaimana?</summary><p>Aplikasi terkunci, tetapi data di HP tidak dihapus. Setelah Anda memasukkan kode lisensi, semua data langsung bisa dipakai lagi.</p></details>
+</section>
+
+<div class="pkg">
+  <div class="kotak"><h3>Masa coba</h3><p>Gratis. Sampai 2 HP, 20 nota per hari.</p></div>
+  <div class="kotak hi"><h3>Lisensi toko</h3><p>Tanpa batas harian, cadangan online, sampai 5 HP.</p></div>
+</div>
+<a class="btn wa" id="wa-tanya" href="#"><svg viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7zM10 14L21 3"/></svg>Tanya lewat WhatsApp</a>
+</main>
+<footer>
+  <p>Kunota &middot; Nota servis HP, keuangan, dan stok.<br>&copy; 2026 Kunota. Hak cipta dilindungi.</p>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Pratinjau tampilan aplikasi" hidden>
+  <button type="button" class="x" id="lb-x" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="gb"><img id="lb-im" src="" alt=""></div>
+  <div class="cap" id="lb-cap"></div>
+  <div class="bar">
+    <button type="button" id="lb-p" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="dots" id="lb-d"></div>
+    <button type="button" id="lb-n" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var NO="628382829723";
+  $("wa-tanya").href="https://wa.me/"+NO+"?text="+encodeURIComponent("Halo, saya ingin bertanya tentang Kunota: ");
+  /* ---- pasang ---- */
+  var ua=navigator.userAgent||"";
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+  var android=/Android/i.test(ua);
+  var standalone=false;
+  try{standalone=(window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches))||navigator.standalone===true;}catch(e){}
+  var evt=null,sudah=false;
+  function ada(){return !!$("kartu-mulai");} // halaman perkenalan dibuang setelah aplikasi dimuat
+  function tanpaPasang(){$("langkah-pasang").hidden=true;$("no-kode").textContent="1";}
+  function tampil(){
+    if(!ada())return;
+    ["tbl-pasang","pasang-ok","pasang-ios","pasang-android"].forEach(function(i){$(i).hidden=true;});
+    if(!(ios||android)||standalone){tanpaPasang();return;} // komputer atau sudah terpasang: langsung kotak kode
+    if(sudah){$("pasang-ok").hidden=false;return;}
+    if(evt){$("tbl-pasang").hidden=false;return;}
+    if(ios){
+      $("pasang-ios").hidden=false;
+      var safari=/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+      $("ios-safari").hidden=safari;
+    }
+  }
+  function cadangan(){ if(!ada()||evt||sudah||standalone||!android)return; $("pasang-android").hidden=false; }
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();evt=e;if(!ada())return;$("pasang-android").hidden=true;tampil();});
+  window.addEventListener("appinstalled",function(){evt=null;sudah=true;tampil();});
+  $("tbl-pasang").addEventListener("click",function(){
+    if(!evt||!ada())return;
+    var e=evt;evt=null;
+    Promise.resolve().then(function(){return e.prompt();}).then(function(){return e.userChoice;}).then(function(h){
+      if(h&&h.outcome==="accepted"){$("tbl-pasang").hidden=true;$("pasang-ok").hidden=false;}
+      else{evt=e;$("tbl-pasang").hidden=false;}
+    }).catch(function(){tampil();cadangan();});
+  });
+  try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+  tampil();
+  if(android&&!standalone)setTimeout(cadangan,2500);
+  /* ---- pratinjau galeri ---- */
+  var F=[
+    ["foto/foto-dashboard.webp","Ringkasan harian: saldo, kas masuk dan keluar, nota yang sedang dikerjakan. Tersedia mode gelap."],
+    ["foto/foto-nota.webp","Nota servis lengkap. Bisa dikirim ke pelanggan dan dicetak."],
+    ["foto/foto-stok-supplier.webp","Stok dengan harga beli dan jual, peringatan stok menipis, dan daftar harga dari tiap supplier."],
+    ["foto/foto-nota-pelanggan.webp","Nota yang dilihat pelanggan lewat tautan. Status, biaya, DP, dan sisa bayar ikut berubah saat Anda memperbarui nota. (Data contoh)"]
+  ];
+  var lb=$("lb"),cur=0,dots=$("lb-d"),pemicu=null;
+  for(var i=0;i<F.length;i++){dots.appendChild(document.createElement("i"));}
+  function tunjuk(i){cur=(i+F.length)%F.length;$("lb-im").src=F[cur][0];$("lb-im").alt=F[cur][1];$("lb-cap").textContent=F[cur][1];for(var k=0;k<dots.children.length;k++)dots.children[k].className=k===cur?"on":"";}
+  function buka(i,btn){pemicu=btn||null;tunjuk(i);lb.hidden=false;document.body.style.overflow="hidden";$("lb-x").focus();}
+  function tutup(){if(lb.hidden)return;lb.hidden=true;document.body.style.overflow="";if(pemicu)try{pemicu.focus();}catch(e){}}
+  var tb=$("gal").querySelectorAll("button");
+  for(var j=0;j<tb.length;j++){(function(b){b.addEventListener("click",function(){buka(+b.getAttribute("data-i"),b);});})(tb[j]);}
+  $("lb-x").addEventListener("click",tutup);
+  $("lb-p").addEventListener("click",function(){tunjuk(cur-1);});
+  $("lb-n").addEventListener("click",function(){tunjuk(cur+1);});
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.className==="gb")tutup();});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")tutup();if(e.key==="ArrowLeft")tunjuk(cur-1);if(e.key==="ArrowRight")tunjuk(cur+1);});
+  var tx=null;
+  lb.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener("touchend",function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)tunjuk(cur+(d<0?1:-1));},{passive:true});
+})();
+</script>
+</div>
+<div id="nota-service-app" data-gaya="modern" data-backend="https://script.google.com/macros/s/AKfycbxbl5-8BLc6qtGtv7zT8hxmhqrQAnrh6DPUOuUYTJsB_mx_1d6dEyz3bYnmrjLjJIPf/exec" data-owner-wa="08382829723" data-sw="sw.js" data-enc="a-a131b224a3.bin" data-enc-master="m-9bf58db4b3.bin"></div>
+<script src="pemuat.js?v=mxlns787"></script>
+</body></html>
