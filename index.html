@@ -119,10 +119,10 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:14px 16px max(
   <h2 id="h-foto">Lihat isinya</h2>
   <p class="sub">Ketuk untuk memperbesar.</p>
   <div class="gal" id="gal">
-    <button type="button" data-i="0"><span class="im"><img src="foto/foto-dashboard.webp" width="516" height="1005" alt="Ringkasan harian Kunota: saldo, kas masuk dan keluar, status nota" loading="lazy"></span>Ringkasan</button>
-    <button type="button" data-i="1"><span class="im"><img src="foto/foto-nota.webp" width="516" height="1005" alt="Halaman nota servis berisi pelanggan, kerusakan, perbaikan, biaya, DP, dan sisa bayar" loading="lazy"></span>Nota</button>
-    <button type="button" data-i="2"><span class="im"><img src="foto/foto-stok-supplier.webp" width="972" height="1005" alt="Halaman stok produk dan daftar harga supplier" loading="lazy"></span>Stok</button>
-    <button type="button" data-i="3"><span class="im"><img src="foto/foto-nota-pelanggan.webp" width="516" height="1005" alt="Nota yang dilihat pelanggan lewat tautan: status, biaya, DP, dan sisa bayar" loading="lazy"></span>Pelanggan</button>
+    <button type="button" data-i="0"><span class="im"><img src="foto-dashboard.webp" width="516" height="1005" alt="Ringkasan harian Kunota: saldo, kas masuk dan keluar, status nota" loading="lazy"></span>Ringkasan</button>
+    <button type="button" data-i="1"><span class="im"><img src="foto-nota.webp" width="516" height="1005" alt="Halaman nota servis berisi pelanggan, kerusakan, perbaikan, biaya, DP, dan sisa bayar" loading="lazy"></span>Nota</button>
+    <button type="button" data-i="2"><span class="im"><img src="foto-stok-supplier.webp" width="972" height="1005" alt="Halaman stok produk dan daftar harga supplier" loading="lazy"></span>Stok</button>
+    <button type="button" data-i="3"><span class="im"><img src="foto-nota-pelanggan.webp" width="516" height="1005" alt="Nota yang dilihat pelanggan lewat tautan: status, biaya, DP, dan sisa bayar" loading="lazy"></span>Pelanggan</button>
   </div>
 </section>
 
@@ -203,10 +203,10 @@ footer{text-align:center;color:var(--ink2);font-size:13px;padding:14px 16px max(
   if(android&&!standalone)setTimeout(cadangan,2500);
   /* ---- pratinjau galeri ---- */
   var F=[
-    ["foto/foto-dashboard.webp","Ringkasan harian: saldo, kas masuk dan keluar, nota yang sedang dikerjakan. Tersedia mode gelap."],
-    ["foto/foto-nota.webp","Nota servis lengkap. Bisa dikirim ke pelanggan dan dicetak."],
-    ["foto/foto-stok-supplier.webp","Stok dengan harga beli dan jual, peringatan stok menipis, dan daftar harga dari tiap supplier."],
-    ["foto/foto-nota-pelanggan.webp","Nota yang dilihat pelanggan lewat tautan. Status, biaya, DP, dan sisa bayar ikut berubah saat Anda memperbarui nota. (Data contoh)"]
+    ["foto-dashboard.webp","Ringkasan harian: saldo, kas masuk dan keluar, nota yang sedang dikerjakan. Tersedia mode gelap."],
+    ["foto-nota.webp","Nota servis lengkap. Bisa dikirim ke pelanggan dan dicetak."],
+    ["foto-stok-supplier.webp","Stok dengan harga beli dan jual, peringatan stok menipis, dan daftar harga dari tiap supplier."],
+    ["foto-nota-pelanggan.webp","Nota yang dilihat pelanggan lewat tautan. Status, biaya, DP, dan sisa bayar ikut berubah saat Anda memperbarui nota. (Data contoh)"]
   ];
   var lb=$("lb"),cur=0,dots=$("lb-d"),pemicu=null;
   for(var i=0;i<F.length;i++){dots.appendChild(document.createElement("i"));}
