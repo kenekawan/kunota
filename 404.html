@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halaman toko - Kunota</title>
+<meta name="description" content="Halaman toko service HP: layanan, alamat, jam buka, dan booking lewat WhatsApp. Dibuat dengan Kunota.">
+<meta property="og:title" content="Booking service HP lewat WhatsApp">
+<meta property="og:description" content="Lihat layanan, alamat, dan jam buka toko, lalu ajukan booking lewat WhatsApp. Dibuat dengan Kunota.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kunota">
+<meta property="og:image" content="https://kunota.web.id/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<meta name="theme-color" content="#0B1B2E">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#0F2540;--ink2:#41566F;--ink3:#6B7C90;--line:#DCE3EC;--acc:#2563EB;--navy:#0B1B2E;--navy2:#12315A;--gold:#E8C46A;--gold2:#B8860B;--wa:#128C4A;--bg:#EEF2F7;--red:#B3261E;--amber:#B45309;
+--fd:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb)}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#F7F9FC;position:relative;box-shadow:0 0 0 1px rgba(15,37,64,.05)}
+.hero{position:relative;background:linear-gradient(170deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:max(26px,env(safe-area-inset-top)) 20px 54px;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 15px),linear-gradient(170deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(232,196,106,0))}
+.hd{display:flex;align-items:center;gap:14px}
+.mono{flex:none;width:62px;height:62px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font:800 21px var(--fd);color:var(--gold);letter-spacing:.5px;background:rgba(232,196,106,.08)}
+.hd h1{margin:0;font:800 25px/1.12 var(--fd);letter-spacing:-.2px;overflow-wrap:anywhere}
+.hd p{margin:4px 0 0;font-size:13px;line-height:1.4;color:#B9C8DC}
+.stt{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#D6E2F0}
+.stt i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.18);flex:none}
+.stt.tutup i{background:#F2B300;box-shadow:0 0 0 4px rgba(242,179,0,.2)}
+.fakta{margin:-30px 16px 0;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 26px rgba(15,37,64,.14);display:flex}
+.fakta div{flex:1;padding:12px 6px;text-align:center;min-width:0}
+.fakta div+div{border-left:1px solid var(--line)}
+.fakta small{display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-top:4px}
+.fakta b{display:block;font:800 14px var(--fd);color:var(--ink);overflow-wrap:anywhere}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.sec{padding:0 16px;margin-top:20px}
+.kt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.st{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.st h2{margin:0;font:800 15px var(--fd);color:var(--ink)}
+.st span{font-size:12px;color:var(--ink3)}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;text-decoration:none;padding:0 14px;text-align:center}
+.btn.sm{min-height:44px;font-size:14px;border-radius:12px}
+.btn.navy{background:#1C3F66}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid #C3CCD8}
+.btn[disabled]{opacity:.6}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #93B4F5;outline-offset:2px}
+.mikro{font-size:11.5px;line-height:1.4;color:var(--ink3);text-align:center;margin-top:7px}
+.dua{display:flex;gap:9px}
+.dua>div{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.dua b{display:block;font:800 13px var(--fd);margin-top:6px}
+.dua p{margin:2px 0 0;font-size:11.5px;line-height:1.4;color:var(--ink2)}
+.dua em{display:block;font-style:normal;font-weight:700;font-size:11px;color:var(--amber);margin-top:5px}
+.lbl{font-size:11.5px;font-weight:600;color:var(--ink3);margin-bottom:7px}
+.ttg{font-size:13.5px;line-height:1.6;color:var(--ink2);margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{height:30px;padding:0 12px;border-radius:15px;background:#F1F4F9;border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2)}
+.tag .ic{width:13px;height:13px;stroke:#15803D;stroke-width:3}
+.lay{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.lay:first-child{border-top:0}
+.lay .bi{flex:none;width:38px;height:38px;border-radius:11px;background:#EEF3FB;display:flex;align-items:center;justify-content:center;color:#1C3F66}
+.lay .nm{flex:1;min-width:0}
+.lay .nm b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.lay .nm small{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+.lay .hg{font:600 13px var(--fm);color:var(--ink);white-space:nowrap}
+.lay button.hg{background:none;border:0;padding:6px 0 6px 6px;font:700 12px var(--fb);color:var(--acc);display:flex;align-items:center;gap:5px;cursor:pointer}
+.peta{position:relative;height:96px;background-color:#E8EEF6;background-image:repeating-linear-gradient(0deg,rgba(15,37,64,.06) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(15,37,64,.06) 0 1px,transparent 1px 22px)}
+.peta svg.j{position:absolute;inset:0;width:100%;height:96px}
+.peta .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-62%);color:var(--red)}
+.peta .pin .ic{width:34px;height:34px;stroke-width:2.2}
+.alm{padding:14px 16px 16px}
+.alm .ttg{color:var(--ink)}
+.brs{display:flex;gap:8px;margin-top:12px}
+.jam{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px}
+.jam span:last-child{font-family:var(--fm)}
+.jam.tb{font-weight:800}
+.lgk{display:flex;gap:6px;margin-top:12px}
+.lgk div{flex:1;text-align:center;font-size:11.5px;line-height:1.35;font-weight:600;color:var(--ink2)}
+.lgk span{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#1C3F66;color:#fff;font:800 12px/26px var(--fb);justify-content:center;margin-bottom:5px}
+.kaki{margin-top:22px;background:var(--navy);color:#9DB0C9;padding:18px 20px max(22px,env(safe-area-inset-bottom));text-align:center;font-size:11.5px;line-height:1.6}
+.kaki b{display:block;font:800 14px var(--fd);color:#fff}
+/* form */
+.layar{position:fixed;inset:0;z-index:20;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.layar .dlm{max-width:480px;margin:0 auto;padding:0 0 28px}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid var(--line);padding:max(8px,env(safe-area-inset-top)) 8px 8px}
+.bar button{min-width:44px;min-height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}
+.bar b{font:800 16px var(--fd)}
+.fm{padding:16px 18px 0}
+.fm h2{margin:0;font:800 19px var(--fd)}
+.fm .sb{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.fd{margin-top:14px}
+.fd>label,.fd>.lb{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.fd input,.fd textarea{width:100%;min-height:46px;border:1px solid #C3CCD8;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
+.fd textarea{min-height:76px;resize:vertical}
+.fd input.er,.fd textarea.er{border-color:var(--red);background:#FFF8F7}
+.fd .h{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.4}
+.fd .e{font-size:12px;font-weight:700;color:var(--red);margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #C3CCD8;background:#fff;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--acc);background:#EAF1FE;color:var(--acc)}
+.opts{display:flex;gap:9px}
+.opt{flex:1;min-width:0;text-align:left;border:1.5px solid #C3CCD8;background:#fff;border-radius:14px;padding:11px;position:relative;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--acc);background:#EAF1FE}
+.opt b{display:block;font:800 13.5px var(--fd);margin-top:7px;padding-right:18px}
+.opt small{display:block;font-size:11.5px;line-height:1.4;color:var(--ink2);margin-top:2px}
+.opt em{display:block;font-style:normal;font-weight:700;font-size:11px;color:var(--amber);margin-top:5px}
+.opt .rd{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;border:1.5px solid #C3CCD8;background:#fff;display:flex;align-items:center;justify-content:center}
+.opt[aria-pressed=true] .rd{border-color:var(--acc);background:var(--acc)}
+.opt .rd .ic{width:11px;height:11px;stroke:#fff;stroke-width:3.6;display:none}
+.opt[aria-pressed=true] .rd .ic{display:block}
+.opt>.ic{width:22px;height:22px}
+.info{margin-top:12px;display:flex;gap:8px;padding:10px 12px;border-radius:10px;background:#FFF3CC;border:1px solid var(--gold);font-size:12px;line-height:1.5;color:#5A3A00}
+.kecil{font-size:11.5px;line-height:1.45;color:var(--ink3);margin-top:8px}
+.center{padding:60px 24px 70px;text-align:center}
+.center .bl{display:inline-flex;width:72px;height:72px;border-radius:50%;background:#F1F4F9;align-items:center;justify-content:center;color:var(--ink3)}
+.center .bl .ic{width:34px;height:34px}
+.center h1{margin:16px 0 0;font:800 19px var(--fd)}
+.center p{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink2)}
+.center .btn{margin-top:18px;max-width:260px;margin-left:auto;margin-right:auto}
+.skl{padding:40px 24px;text-align:center;color:var(--ink3);font-size:13px}
+.ok{padding:28px 20px;text-align:center}
+.ok .bl{display:inline-flex;width:64px;height:64px;border-radius:50%;background:#E3F5EA;color:#15803D;align-items:center;justify-content:center}
+.ok h2{margin:14px 0 0;font:800 18px var(--fd)}
+.ok p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.kode{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:10px;background:#F1F4F9;border:1px solid var(--line);font:500 14px var(--fm)}
+.psn{margin:14px 0 0;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.5;background:#DCF8C6;color:#1B2A1F;border-radius:12px 12px 2px 12px;padding:10px 12px}
+@media(min-width:520px){body{padding:20px 0}#app{border-radius:18px;overflow:hidden;min-height:calc(100vh - 40px)}}
+@media(prefers-reduced-motion:no-preference){.layar{animation:msk .18s ease-out}@keyframes msk{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div id="app"><div class="skl" id="muat">Memuat halaman toko&hellip;</div></div>
+<noscript><div style="padding:40px 24px;text-align:center;font:15px/1.5 system-ui">Halaman ini perlu JavaScript aktif untuk menampilkan toko.</div></noscript>
+<script>
+(function(){"use strict";
+var BACKEND="https://script.google.com/macros/s/AKfycbxbl5-8BLc6qtGtv7zT8hxmhqrQAnrh6DPUOuUYTJsB_mx_1d6dEyz3bYnmrjLjJIPf/exec";
+var RESERVED={nota:1,pasang:1};
+var $=function(s,r){return (r||document).querySelector(s)};
+var app=document.getElementById("app");
+var IC={
+ store:"M4 9l1-5h14l1 5M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M9 20v-6h6v6",
+ home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+ pin:"M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",
+ chat:"M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.5 8.5 0 1 1 21 11.5z",
+ check:"M5 12.5l4.5 4.5L19 7.5",
+ cal:"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zM4 10h16M8 2.8V6M16 2.8V6",
+ shield:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+ spark:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z",
+ screen:"M7 2.5h10A1.5 1.5 0 0 1 18.5 4v16a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5zM10.5 19h3",
+ battery:"M3 9h15v6H3zM18 11v2M6 11.5v1M9 11.5v1",
+ plug:"M9 3v4M15 3v4M6 7h12v4a6 6 0 0 1-12 0zM12 17v4",
+ code:"M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14",
+ wrench:"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+ truck:"M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+ copy:"M8 8h11v12H8zM5 16V4h11",
+ back:"M15 5l-7 7 7 7",
+ search:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20 20l-4-4"
+};
+function svg(n,c){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","ic"+(c?" "+c:""));s.setAttribute("aria-hidden","true");var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",IC[n]||IC.wrench);s.appendChild(p);return s}
+function h(t,a,k){var e=document.createElement(t);if(a)for(var n in a){var v=a[n];if(v===null||v===undefined||v===false)continue;if(n==="t")e.textContent=v;else if(n==="c")e.className=v;else if(n.slice(0,2)==="on")e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?"":v)}
+ (k||[]).forEach(function(x){if(x===null||x===undefined||x===false)return;e.appendChild(typeof x==="string"?document.createTextNode(x):x)});return e}
+var HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function rp(n){return "Rp "+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function tglPanjang(d){return HARI[d.getDay()]+" "+d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear()}
+function dua(n){return (n<10?"0":"")+n}
+function waNo(x){var d=String(x||"").replace(/\D/g,"");if(!d)return"";if(d.charAt(0)==="0")return"62"+d.slice(1);if(d.slice(0,2)==="62")return d;if(d.charAt(0)==="8")return"62"+d;return d}
+function mapsOk(u){u=String(u||"");return /^https:\/\/(maps\.app\.goo\.gl\/[A-Za-z0-9_-]+(\?[^\s]*)?|goo\.gl\/maps\/[A-Za-z0-9_-]+|(www\.)?google\.(com|co\.id)\/maps([\/?#][^\s]*)?|maps\.google\.(com|co\.id)([\/?#][^\s]*)?)$/.test(u)&&!/[\s<>"'\\]/.test(u)}
+function inisial(n){var w=String(n||"").replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean);if(!w.length)return"K";if(w.length===1)return w[0].slice(0,2).toUpperCase();return(w[0].charAt(0)+w[1].charAt(0)).toUpperCase()}
+function ikonLayanan(n){n=String(n).toLowerCase();if(/layar|lcd|touchscreen/.test(n))return"screen";if(/bater/.test(n))return"battery";if(/cas|konektor|port|charge|colok/.test(n))return"plug";if(/soft|flash|bootloop|sistem|os\b/.test(n))return"code";return"wrench"}
+function post(o){var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
+ return fetch(BACKEND,{method:"POST",headers:{"content-type":"text/plain;charset=utf-8"},body:JSON.stringify(o),signal:c.signal,credentials:"omit"}).then(function(r){clearTimeout(t);return r.json()}).catch(function(){clearTimeout(t);return{ok:false,err:"jaringan"}})}
+function nama(){var s=location.pathname.replace(/^\/+/,"").split("/")[0]||"";try{s=decodeURIComponent(s)}catch(e){}return s.toLowerCase()}
+
+var D=null,NM="";
+function kosong(ic,judul,teks,tombol){
+ document.title="Halaman toko tidak ditemukan - Kunota";
+ app.textContent="";
+ var k=h("div",{c:"center"},[h("span",{c:"bl"},[svg(ic)]),h("h1",{t:judul}),h("p",{t:teks})]);
+ if(tombol)k.appendChild(tombol);
+ app.appendChild(k);app.appendChild(h("div",{c:"kaki"},["Halaman ini dibuat dengan Kunota."]));
+}
+
+/* ---------- jam buka ---------- */
+function bukaHari(b,dow){if(!b||!b.a||!b.b)return null;if(dow===0){if(!b.min)return null;return b.ma&&b.mb?[b.ma,b.mb]:null}return[b.a,b.b]}
+function mnt(s){var p=s.split(":");return +p[0]*60+ +p[1]}
+function jamTitik(s){return s.replace(":",".")}
+function statusBuka(b){
+ if(!b||!b.a||!b.b)return null;
+ var n=new Date(),dow=n.getDay(),m=n.getHours()*60+n.getMinutes(),j=bukaHari(b,dow);
+ if(j&&m>=mnt(j[0])&&m<mnt(j[1]))return{buka:true,t:"Buka sekarang, sampai "+jamTitik(j[1])};
+ if(j&&m<mnt(j[0]))return{buka:false,t:"Buka hari ini pukul "+jamTitik(j[0])};
+ for(var i=1;i<=7;i++){var d2=(dow+i)%7,jj=bukaHari(b,d2);if(jj)return{buka:false,libur:true,t:(j?"Tutup sekarang":"Tutup hari ini")+". Buka lagi "+(i===1?"besok":HARI[d2])+" pukul "+jamTitik(jj[0]),pendek:(i===1?"besok":HARI[d2])+" "+jamTitik(jj[0])}}
+ return{buka:false,t:"Tutup hari ini"}}
+
+/* ---------- halaman toko ---------- */
+function render(){
+ var d=D;document.title=d.nama+" - Booking service HP";
+ app.textContent="";
+ var st=statusBuka(d.buka);
+ var hero=h("div",{c:"hero"},[h("div",{c:"hd"},[h("span",{c:"mono",t:inisial(d.nama),"aria-hidden":"true"}),h("div",null,[h("h1",{t:d.nama||NM}),d.slogan?h("p",{t:d.slogan}):null])]),
+  st?h("div",{c:"stt"+(st.buka?"":" tutup")},[h("i"),h("span",{t:st.t})]):null]);
+ app.appendChild(hero);
+ var f=[];if(d.sejak)f.push(["cal","Sejak",d.sejak]);if(d.garansi)f.push(["shield","Garansi",d.garansi]);if(d.cekAwal)f.push(["spark","Cek awal",d.cekAwal]);
+ if(f.length)app.appendChild(h("div",{c:"fakta"},f.map(function(x){var e=h("div",null,[svg(x[0]),h("small",{t:x[1]}),h("b",{t:x[2]})]);e.firstChild.style.color=d.sejak?"#B8860B":"#B8860B";return e})));
+ var ada=!!waNo(d.wa);
+ var cta=h("div",{c:"sec",style:"margin-top:16px"},[ada?h("button",{c:"btn",type:"button",id:"bk",onclick:function(){bukaForm()}},[svg("chat"),"Ajukan booking lewat WhatsApp"]):h("div",{c:"kt"},[h("p",{c:"ttg",t:"Nomor WhatsApp toko belum diisi."})]),
+  ada?h("div",{c:"mikro",t:"Isi data singkat, lalu kirim lewat WhatsApp. Tanpa daftar akun."}):null]);
+ if(st&&st.libur&&ada)cta.appendChild(h("div",{c:"mikro",style:"margin-top:4px",t:"Toko libur hari ini. Booking tetap bisa dikirim dan dibalas saat toko buka kembali, "+st.pendek+"."}));
+ app.appendChild(cta);
+ if(d.home&&d.home.aktif){
+  var tag=d.home.biaya==="tetap"?"Kunjungan mulai "+rp(d.home.nominal):d.home.biaya==="gratis"?"Kunjungan gratis":"Biaya kunjungan lewat chat";
+  app.appendChild(h("div",{c:"sec"},[h("div",{c:"lbl",t:"Dua cara service"}),h("div",{c:"dua"},[
+   h("div",null,[svg("store"),h("b",{t:"Antar ke toko"}),h("p",{t:"Bawa HP ke toko, dicek di depan Anda."})]),
+   h("div",null,[svg("home"),h("b",{t:"Home service"}),h("p",{t:"Teknisi datang ke rumah Anda."}),h("em",{t:tag})])])]));
+ }
+ if(d.tentang||(d.unggul&&d.unggul.length)){
+  var s=h("div",{c:"sec"});if(d.tentang){s.appendChild(h("div",{c:"st"},[h("h2",{t:"Tentang kami"})]));s.appendChild(h("p",{c:"ttg",t:d.tentang}))}
+  if(d.unggul&&d.unggul.length)s.appendChild(h("div",{c:"tags"},d.unggul.map(function(u){return h("span",{c:"tag"},[svg("check"),u])})));
+  app.appendChild(s)}
+ if(d.layanan&&d.layanan.length){
+  var tampil=d.tampilHarga!==false;
+  var kt=h("div",{c:"kt",style:"padding-bottom:6px"},[h("div",{c:"st"},[h("h2",{t:"Layanan"}),h("span",{t:tampil?"harga awal, final setelah dicek":"harga dicek dulu"})])]);
+  var box=h("div",{style:"margin-top:4px"});
+  d.layanan.forEach(function(l){
+   var kanan=(tampil&&l.h>0)?h("span",{c:"hg",t:rp(l.h)}):h("button",{c:"hg",type:"button",onclick:function(){tanyaHarga(l.n)}},[svg("chat"),"Tanya lewat chat"]);
+   if(kanan.tagName==="BUTTON")kanan.firstChild.style.cssText="width:14px;height:14px";
+   box.appendChild(h("div",{c:"lay"},[h("span",{c:"bi"},[svg(ikonLayanan(l.n))]),h("div",{c:"nm"},[h("b",{t:l.n}),(d.home&&d.home.aktif&&l.home)?h("small",{t:"Bisa home service"}):null]),kanan]))});
+  kt.appendChild(box);app.appendChild(h("div",{c:"sec",style:"margin-top:22px"},[kt]))}
+ if(d.alamat||d.maps){
+  var a=h("div",{c:"alm"});a.appendChild(h("div",{c:"st"},[h("h2",{t:"Alamat"})]));
+  if(d.alamat)a.appendChild(h("p",{c:"ttg",t:d.alamat}));
+  var br=h("div",{c:"brs"});
+  if(mapsOk(d.maps))br.appendChild(h("a",{c:"btn sm navy",style:"flex:1;white-space:nowrap",href:d.maps,target:"_blank",rel:"noopener noreferrer"},[svg("pin"),"Buka di Google Maps"]));
+  if(d.alamat)br.appendChild(h("button",{c:"btn sm line",type:"button",style:"flex:0 0 auto;width:auto;padding:0 18px",onclick:function(e){salin(d.alamat,e.currentTarget)}},[svg("copy"),"Salin"]));
+  if(br.childNodes.length)a.appendChild(br);
+  var peta=h("div",{c:"peta","aria-hidden":"true"});
+  peta.innerHTML='<svg class="j" viewBox="0 0 358 96" preserveAspectRatio="none"><path d="M0 70 C80 60 120 30 200 44 S320 20 358 28" stroke="#fff" stroke-width="9" fill="none"/><path d="M60 96 C70 70 110 60 130 0" stroke="#fff" stroke-width="6" fill="none"/></svg>';
+  peta.appendChild(h("span",{c:"pin"},[svg("pin")]));
+  app.appendChild(h("div",{c:"sec",style:"margin-top:22px"},[h("div",{style:"background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden"},[peta,a])]))}
+ var b=d.buka;
+ if(b&&b.a&&b.b){
+  var rows=[h("div",{c:"jam tb"},[h("span",{t:"Senin sampai Sabtu"}),h("span",{t:jamTitik(b.a)+" - "+jamTitik(b.b)})]),
+   h("div",{c:"jam"},[h("span",{t:"Minggu"}),h("span",{t:b.min&&b.ma&&b.mb?jamTitik(b.ma)+" - "+jamTitik(b.mb):"Libur"})])];
+  app.appendChild(h("div",{c:"sec",style:"margin-top:16px"},[h("div",{c:"kt"},[h("div",{c:"st"},[h("h2",{t:"Jam buka"}),st?h("span",{t:st.buka?"Hari ini: buka":"Hari ini: tutup"}):null])].concat(rows))]))}
+ if(ada)app.appendChild(h("div",{c:"sec",style:"margin-top:16px"},[h("div",{c:"kt"},[h("div",{c:"st"},[h("h2",{t:"Cara booking"})]),h("div",{c:"lgk"},[["1","Isi data HP Anda"],["2","Kirim lewat WhatsApp"],["3","Datang sesuai jadwal"]].map(function(x){return h("div",null,[h("span",{t:x[0]}),h("div",{t:x[1]})])}))])]));
+ app.appendChild(h("div",{c:"kaki"},[h("b",{t:d.nama||NM}),"Halaman ini dibuat dengan Kunota. Harga bisa berbeda setelah HP diperiksa."]));
+ if(location.hash==="#booking"&&ada)bukaForm(true);
+}
+function salin(t,btn){
+ var ok=function(){var o=btn.lastChild.textContent;btn.lastChild.textContent="Tersalin";setTimeout(function(){btn.lastChild.textContent=o},1500)};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){alt()});return}}catch(e){}
+ alt();function alt(){var x=h("textarea",{style:"position:fixed;opacity:0"});x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(e){}x.remove()}}
+function kirimWA(teks){var n=waNo(D.wa);return"https://wa.me/"+n+"?text="+encodeURIComponent(teks)}
+function tanyaHarga(n){location.href=kirimWA("Halo "+(D.nama||"")+", saya mau tanya harga "+n+". HP saya: ")}
+
+/* ---------- form booking ---------- */
+var F=null,layarEl=null;
+function bukaForm(dariHash){
+ if(layarEl)return;
+ var home=!!(D.home&&D.home.aktif);
+ F={merek:"",merekLain:"",keluhan:[],jenis:"toko",hari:"besok",tgl:"",jam:"",jamLain:"",nama:"",hp:"",tipe:"",cerita:"",wil:"",alm:"",pat:""};
+ layarEl=h("div",{c:"layar",role:"dialog","aria-modal":"true","aria-label":"Ajukan booking"});
+ document.body.style.overflow="hidden";
+ if(!dariHash)try{history.pushState({bk:1},"","#booking")}catch(e){}
+ gambarForm();document.body.appendChild(layarEl);layarEl.scrollTop=0;
+ var f=layarEl.querySelector("input");if(f&&!dariHash)setTimeout(function(){try{f.focus({preventScroll:true})}catch(e){}},220);
+}
+function tutupForm(dariPop){
+ if(!layarEl)return;layarEl.remove();layarEl=null;document.body.style.overflow="";
+ if(!dariPop&&location.hash==="#booking")try{history.back()}catch(e){}
+}
+window.addEventListener("popstate",function(){if(layarEl&&location.hash!=="#booking")tutupForm(true)});
+function jamDaftar(){var l=F.jenis==="home"?D.jamHome:D.jamToko;return Array.isArray(l)?l:[]}
+function chipSet(daftar,ambil,pilih,multi){
+ return h("div",{c:"chips",role:multi?"group":"radiogroup"},daftar.map(function(x){var on=ambil(x);return h("button",{c:"chip",type:"button","aria-pressed":on?"true":"false",onclick:function(){pilih(x);simpanIsian();gambarForm(true)}},[x])}))}
+function field(id,lb,el,hint){return h("div",{c:"fd",id:"w_"+id},[h("label",{for:"f_"+id,t:lb}),el,hint?h("div",{c:"h",t:hint}):null,h("div",{c:"e",id:"e_"+id,hidden:true})])}
+function inp(id,tp,ph,mode){return h("input",{id:"f_"+id,type:tp||"text",placeholder:ph||"",autocomplete:id==="nama"?"name":id==="hp"?"tel":"off",inputmode:mode||null,enterkeyhint:"next",value:F[id]||""})}
+function simpanIsian(){if(!layarEl)return;["nama","hp","tipe","cerita","wil","alm","pat","merekLain","jamLain","tgl"].forEach(function(k){var e=$("#f_"+k,layarEl);if(e)F[k]=e.value})}
+function gambarForm(jaga){
+ var y=layarEl.scrollTop;
+ var home=!!(D.home&&D.home.aktif),jenisHome=home&&F.jenis==="home";
+ layarEl.textContent="";
+ var dlm=h("div",{c:"dlm"});
+ dlm.appendChild(h("div",{c:"bar"},[h("button",{type:"button","aria-label":"Kembali",onclick:function(){simpanIsian();tutupForm()}},[svg("back")]),h("b",{t:"Ajukan booking"})]));
+ var fm=h("div",{c:"fm"});
+ fm.appendChild(h("h2",{t:"Isi data HP Anda"}));
+ fm.appendChild(h("p",{c:"sb",t:"Setelah ditekan Kirim, WhatsApp terbuka dengan pesan yang sudah terisi."}));
+ fm.appendChild(field("nama","Nama Anda",inp("nama","text","Contoh: Budi Santoso")));
+ fm.appendChild(field("hp","Nomor HP / WhatsApp",inp("hp","tel","08xxxxxxxxxx","tel")));
+ var merek=["Samsung","Oppo","Vivo","Xiaomi","Realme","iPhone","Lainnya"];
+ var fm1=h("div",{c:"fd",id:"w_merek"},[h("div",{c:"lb",t:"Merek HP"}),chipSet(merek,function(x){return F.merek===x},function(x){F.merek=x}),h("div",{c:"e",id:"e_merek",hidden:true})]);
+ fm.appendChild(fm1);
+ if(F.merek==="Lainnya")fm.appendChild(field("merekLain","Tulis merek HP",inp("merekLain","text","Contoh: Infinix")));
+ fm.appendChild(field("tipe","Tipe HP",inp("tipe","text","Contoh: Galaxy A15")));
+ var kel=["Layar pecah","Baterai boros","Tidak bisa cas","Mati total","Kena air","Lainnya"];
+ fm.appendChild(h("div",{c:"fd",id:"w_keluhan"},[h("div",{c:"lb",t:"Keluhan (boleh lebih dari satu)"}),chipSet(kel,function(x){return F.keluhan.indexOf(x)>=0},function(x){var i=F.keluhan.indexOf(x);if(i>=0)F.keluhan.splice(i,1);else F.keluhan.push(x)},true),h("div",{c:"e",id:"e_keluhan",hidden:true})]));
+ fm.appendChild(field("cerita","Cerita singkat (boleh kosong)",h("textarea",{id:"f_cerita",maxlength:"300",placeholder:"Contoh: jatuh kemarin, layar masih menyala tapi ada garis"},[]),null));
+ $("#f_cerita",fm).value=F.cerita||"";
+ if(home){
+  var bi=D.home.biaya==="tetap"?"+ biaya kunjungan":D.home.biaya==="gratis"?"kunjungan gratis":"biaya kunjungan lewat chat";
+  fm.appendChild(h("div",{c:"fd"},[h("div",{c:"lb",t:"Service di mana?"}),h("div",{c:"opts"},[
+   h("button",{c:"opt",type:"button","aria-pressed":F.jenis==="toko"?"true":"false",onclick:function(){simpanIsian();F.jenis="toko";F.jam="";gambarForm(true)}},[svg("store"),h("b",{t:"Antar ke toko"}),h("small",{t:"Bawa HP ke "+(D.nama||"toko")+"."}),h("span",{c:"rd"},[svg("check")])]),
+   h("button",{c:"opt",type:"button","aria-pressed":F.jenis==="home"?"true":"false",onclick:function(){simpanIsian();F.jenis="home";F.jam="";gambarForm(true)}},[svg("home"),h("b",{t:"Home service"}),h("small",{t:"Teknisi datang ke rumah Anda."}),h("em",{t:bi}),h("span",{c:"rd"},[svg("check")])])])]));
+ }
+ if(jenisHome){
+  var bt=D.home.biaya==="tetap"?"Biaya kunjungan "+rp(D.home.nominal)+", dibayar terpisah dari biaya service.":D.home.biaya==="gratis"?"Kunjungan gratis. Biaya service tetap dihitung setelah HP dicek.":"Biaya kunjungan dibahas lewat chat setelah pesan Anda diterima.";
+  fm.appendChild(h("div",{c:"info"},[svg("truck"),h("span",null,[h("b",{t:bt}),D.home.catatan?" "+D.home.catatan:" Teknisi mengabari lewat WhatsApp sebelum berangkat."])]));
+  fm.appendChild(field("wil","Wilayah (kelurahan atau kecamatan)",inp("wil","text","Contoh: Sukamaju, Kotakita"),D.home.wilayah?"Toko melayani: "+D.home.wilayah:null));
+  fm.appendChild(field("alm","Alamat lengkap",h("textarea",{id:"f_alm",maxlength:"200",placeholder:"Jalan, nomor, RT/RW, kelurahan"},[])));$("#f_alm",fm).value=F.alm||"";
+  fm.appendChild(field("pat","Patokan (boleh kosong)",inp("pat","text","Contoh: pagar hijau, depan warung")));
+ }
+ fm.appendChild(h("div",{c:"fd",id:"w_hari"},[h("div",{c:"lb",t:jenisHome?"Kapan teknisi datang?":"Kapan mau datang?"}),chipSet(["Hari ini","Besok","Pilih tanggal"],function(x){return F.hari===({"Hari ini":"ini","Besok":"besok","Pilih tanggal":"tgl"})[x]},function(x){F.hari=({"Hari ini":"ini","Besok":"besok","Pilih tanggal":"tgl"})[x]}),h("div",{c:"e",id:"e_hari",hidden:true})]));
+ if(F.hari==="tgl"){var hr=new Date();var mn=hr.getFullYear()+"-"+dua(hr.getMonth()+1)+"-"+dua(hr.getDate());fm.appendChild(field("tgl","Tanggal",h("input",{id:"f_tgl",type:"date",min:mn,value:F.tgl||""})))}
+ var jl=jamDaftar();
+ var opsiJam=jl.concat(D.jamLain!==false?["Jam lain"]:[]);
+ if(opsiJam.length){
+  fm.appendChild(h("div",{c:"fd",id:"w_jam"},[h("div",{c:"lb",t:jenisHome?"Jam kunjungan":"Jam"}),chipSet(opsiJam,function(x){return F.jam===x},function(x){F.jam=x}),h("div",{c:"e",id:"e_jam",hidden:true})]));
+  if(F.jam==="Jam lain")fm.appendChild(field("jamLain","Tulis jam yang Anda mau",inp("jamLain","text","Contoh: 17.00 - 19.00"),"Toko membalas di chat untuk memastikan jamnya."));
+ }
+ fm.appendChild(h("div",{style:"margin-top:18px"},[h("button",{c:"btn",type:"button",id:"kirim",onclick:kirim},[svg("chat"),"Kirim lewat WhatsApp"])]));
+ fm.appendChild(h("div",{c:"kecil",t:jenisHome?"Alamat Anda tidak disimpan di Kunota. Alamat hanya ikut dalam pesan WhatsApp yang Anda kirim sendiri.":"Data Anda tidak disimpan di Kunota. Data hanya ikut dalam pesan WhatsApp yang Anda kirim sendiri."}));
+ dlm.appendChild(fm);layarEl.appendChild(dlm);
+ if(jaga)layarEl.scrollTop=y;
+}
+function salah(id,teks){var w=$("#w_"+id,layarEl),e=$("#e_"+id,layarEl);if(!e)return null;e.textContent=teks;e.hidden=false;var i=$("#f_"+id,layarEl);if(i)i.classList.add("er");return w}
+function kodeBooking(){var p=NM.split("-").filter(Boolean),ini=(p.length>1?p[0].charAt(0)+p[1].charAt(0):NM.slice(0,2)).toUpperCase();var n=new Date(),A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="";try{var u=new Uint8Array(2);crypto.getRandomValues(u);r=A.charAt(u[0]%32)+A.charAt(u[1]%32)}catch(e){r=A.charAt(Math.floor(Math.random()*32))+A.charAt(Math.floor(Math.random()*32))}return"BK-"+ini+"-"+dua(n.getMonth()+1)+dua(n.getDate())+"-"+r}
+function tanggalTeks(){var n=new Date();if(F.hari==="ini")return"Hari ini, "+tglPanjang(n);if(F.hari==="besok"){var b=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);return"Besok, "+tglPanjang(b)}var p=F.tgl.split("-");return tglPanjang(new Date(+p[0],+p[1]-1,+p[2]))}
+function kirim(){
+ simpanIsian();
+ layarEl.querySelectorAll(".e").forEach(function(e){e.hidden=true});layarEl.querySelectorAll(".er").forEach(function(e){e.classList.remove("er")});
+ var home=!!(D.home&&D.home.aktif&&F.jenis==="home"),pertama=null,cat=function(w){if(w&&!pertama)pertama=w};
+ var nm=F.nama.trim(),hp=F.hp.replace(/\D/g,"");
+ if(!nm)cat(salah("nama","Tulis nama Anda."));
+ if(hp.length<9||hp.length>15)cat(salah("hp","Tulis nomor HP yang benar, minimal 9 angka."));
+ var merek=F.merek==="Lainnya"?F.merekLain.trim():F.merek;
+ if(!F.merek)cat(salah("merek","Pilih merek HP."));else if(!merek)cat(salah("merekLain","Tulis merek HP."));
+ if(!F.tipe.trim())cat(salah("tipe","Tulis tipe HP."));
+ if(!F.keluhan.length)cat(salah("keluhan","Pilih minimal satu keluhan."));
+ if(home){if(!F.wil.trim())cat(salah("wil","Tulis wilayah Anda."));if(!F.alm.trim())cat(salah("alm","Tulis alamat lengkap."))}
+ if(F.hari==="tgl"&&!/^\d{4}-\d{2}-\d{2}$/.test(F.tgl))cat(salah("tgl","Pilih tanggal."));
+ var adaJam=jamDaftar().length||D.jamLain!==false;
+ if(adaJam){if(!F.jam)cat(salah("jam","Pilih jam."));else if(F.jam==="Jam lain"&&!F.jamLain.trim())cat(salah("jamLain","Tulis jam yang Anda mau."))}
+ if(pertama){pertama.scrollIntoView({block:"center"});return}
+ var kode=kodeBooking(),jam=F.jam==="Jam lain"?F.jamLain.trim():F.jam;
+ var L=[],T=D.nama||NM;
+ L.push(home?"Halo "+T+", saya mau booking *home service* (teknisi datang ke rumah).":"Halo "+T+", saya mau booking service.","");
+ L.push("*Nama:* "+nm,"*No HP:* "+F.hp.trim(),"*HP:* "+merek+" "+F.tipe.trim(),"*Keluhan:* "+F.keluhan.join(", "));
+ if(F.cerita.trim())L.push("*Cerita:* "+F.cerita.trim().replace(/\s+/g," "));
+ if(home){
+  var bk=D.home.biaya==="tetap"?"kunjungan "+rp(D.home.nominal):D.home.biaya==="gratis"?"kunjungan gratis":"biaya kunjungan dibahas lewat chat";
+  L.push("*Layanan:* Home service ("+bk+")","*Wilayah:* "+F.wil.trim(),"*Alamat:* "+F.alm.trim().replace(/\s+/g," "));
+  if(F.pat.trim())L.push("*Patokan:* "+F.pat.trim())}
+ L.push("*"+(home?"Datang":"Datang")+":* "+tanggalTeks()+(jam?(F.jam==="Jam lain"?", sekitar jam ":", jam ")+jam:""));
+ L.push("","Kode booking: "+kode);
+ var teks=L.join("\n"),url=kirimWA(teks);
+ layarEl.textContent="";
+ var ok=h("div",{c:"dlm"},[h("div",{c:"bar"},[h("button",{type:"button","aria-label":"Tutup",onclick:function(){tutupForm()}},[svg("back")]),h("b",{t:"Booking siap dikirim"})]),
+  h("div",{c:"ok"},[h("span",{c:"bl"},[svg("check")]),h("h2",{t:"WhatsApp sedang dibuka"}),h("p",{t:"Tekan tombol kirim di WhatsApp untuk menyelesaikan booking. Bila WhatsApp tidak terbuka, ketuk tombol di bawah."}),h("div",{c:"kode",t:kode}),
+   h("div",{style:"margin-top:16px"},[h("a",{c:"btn",href:url,target:"_blank",rel:"noopener noreferrer"},[svg("chat"),"Buka WhatsApp"])]),
+   h("div",{style:"margin-top:8px"},[h("button",{c:"btn line",type:"button",onclick:function(e){salin(teks,e.currentTarget)}},[svg("copy"),"Salin pesan"])]),
+   h("div",{c:"psn",t:teks}),
+   home?h("p",{c:"kecil",style:"text-align:center",t:"Setelah pesan terkirim, Anda bisa menekan lampiran lalu Lokasi di WhatsApp untuk mengirim titik di peta."}):null])]);
+ layarEl.appendChild(ok);layarEl.scrollTop=0;
+ setTimeout(function(){location.href=url},350);
+}
+
+/* ---------- mulai ---------- */
+function mulai(){
+ NM=nama();
+ if(!NM||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(NM)||NM.length<3||NM.length>30||RESERVED[NM]){kosong("search","Halaman toko tidak ditemukan","Alamat ini belum dipakai atau sudah diganti. Periksa lagi tautannya, atau hubungi toko yang memberi tautan ini.");return}
+ post({aksi:"halamanBaca",nama:NM}).then(function(r){
+  if(r&&r.ok&&r.data){D=r.data;render();return}
+  var e=r&&r.err;
+  if(e==="halaman_tidak_ada")kosong("search","Halaman toko tidak ditemukan","Alamat ini belum dipakai atau sudah diganti. Periksa lagi tautannya, atau hubungi toko yang memberi tautan ini.");
+  else if(e==="halaman_mati")kosong("store","Halaman ini sedang dinonaktifkan","Toko belum membuka booking online. Silakan hubungi toko langsung.");
+  else kosong("search","Halaman belum bisa dibuka",e==="terkunci"?"Terlalu banyak permintaan. Coba lagi beberapa menit lagi.":"Tidak ada koneksi internet atau server sedang sibuk.",h("button",{c:"btn navy",type:"button",onclick:function(){location.reload()}},["Coba lagi"]));
+ });
+}
+mulai();
+})();
+</script>
+</body>
+</html>
